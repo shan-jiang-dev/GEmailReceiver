@@ -1,9 +1,6 @@
-# MailBee
 <div align="center">
 
 <img src="src/main/resources/static/images/mailbee-logo.png" width="180" alt="MailBee Logo">
-
-# MailBee
 
 A Java Spring Boot application that integrates with Gmail using IMAP to retrieve and process emails.
 
