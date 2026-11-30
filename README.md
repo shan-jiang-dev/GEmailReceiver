@@ -1,4 +1,4 @@
-# GEmailReceiver
+# MailBee
 
 A Gmail email receiver application built with Java and Spring Boot. The application connects to Gmail using IMAP, retrieves emails from the Inbox, and displays email information on a web page using Thymeleaf.
 
