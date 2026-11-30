@@ -57,7 +57,7 @@ public class GEmailReceiverService {
 			// Create the session
 			Session session = Session.getInstance(props);
 			Store store = session.getStore("imap");
-			store.connect("imap.gmail.com", "shanjiangdev@gmail.com", "ervs xskj vhab ahts");
+			store.connect("imap.gmail.com", "shanjiangdev@gmail.com", "");
 			
 			Folder inboxFolder = store.getFolder("INBOX"); // [Gmail]/Sent Mail
 			inboxFolder.open(Folder.READ_ONLY);
@@ -109,7 +109,7 @@ public class GEmailReceiverService {
 			// Create the session
 			Session session = Session.getInstance(props);
 			Store store = session.getStore("imap");
-			store.connect("imap.gmail.com", "shanjiangdev@gmail.com", "ervs xskj vhab ahts");
+			store.connect("imap.gmail.com", "shanjiangdev@gmail.com", "");
 			
 			/** 2. Read email from the Inbox.**/
 			Folder inboxFolder = store.getFolder("INBOX"); // Sent
