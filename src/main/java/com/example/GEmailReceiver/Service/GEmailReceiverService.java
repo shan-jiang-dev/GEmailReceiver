@@ -39,7 +39,7 @@ public class GEmailReceiverService {
 		initialFetch = true;
 	}
 
-	@Scheduled(fixedRate = 10000) // 10 seconds = 10000 ms
+	@Scheduled(fixedRate = 1000) // 1 seconds = 1000 ms
 	public void newlyReceivedMails() {
 		if (!initialFetch) {
 			initialMails();

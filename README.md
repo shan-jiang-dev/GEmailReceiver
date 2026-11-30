@@ -76,7 +76,7 @@ Each email is converted into a custom `Email` object containing:
 
 ### 4. Check for New Emails
 
-The application uses Spring's `@Scheduled` annotation to check the Inbox every 10 seconds.
+The application uses Spring's `@Scheduled` annotation to check the Inbox every second.
 
 When new emails are detected, they are retrieved and added to the email list.
 
