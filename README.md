@@ -14,7 +14,7 @@ The system consists of two independent Spring Boot applications: **SnailMail Rec
 
 **Inbox**
 
-<img src="src/main/resources/static/images/inbox.png"  alt="Homepage layout">
+<img src="src/main/resources/static/images/new-inbox.png"  alt="Homepage layout">
 
 **Compose a New Email**
 
