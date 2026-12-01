@@ -22,7 +22,7 @@ The system consists of two independent Spring Boot applications: **SnailMail Rec
 
 **Sent**
 
-<img src="src/main/resources/static/images/sent-tab.png" alt="sent tab">
+<img src="src/main/resources/static/images/email-sent.png" alt="sent tab">
 
 ## Related Project
 
