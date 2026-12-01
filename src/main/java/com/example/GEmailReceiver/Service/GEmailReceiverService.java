@@ -39,7 +39,7 @@ public class GEmailReceiverService {
 		initialFetch = true;
 	}
 
-	@Scheduled(fixedRate = 1000) // 1 seconds = 1000 ms
+	@Scheduled(fixedRate = 10000) // 10 seconds = 10000 ms
 	public void newlyReceivedMails() {
 		if (!initialFetch) {
 			initialMails();
@@ -133,7 +133,7 @@ public class GEmailReceiverService {
 				email.setSubject(message.getSubject());
 				email.setReceivedDate(message.getReceivedDate());
 				email.setContent(getTextFromMessage(message));
-				
+				System.out.println(message.getSubject());
 				allEmailsList.add(email); // Save the email to allEmailsList.
 			}
 			

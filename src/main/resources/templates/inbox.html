@@ -15,6 +15,45 @@
 <body>
 
 	<h1 class="text-center">G Email Receiver</h1>
+	
+	<p th:if="${success}" th:text="${success}"></p>
+	<p th:if="${failed}" th:text="${failed}"></p>
+	<p th:if="${ErrorMessage}" th:text="${ErrorMessage}"></p>
+
+	<button type="button" class="btn-solid theme-primary mb-3 ms-5"
+		data-bs-toggle="dialog" data-bs-target="#exampleDialog">Compose</button>
+
+	<dialog class="dialog" id="exampleDialog"
+		aria-labelledby="exampleDialogLabel">
+	<div class="dialog-header">
+		<h1 class="dialog-title" id="exampleDialogLabel">New Message</h1>
+		<button type="button" class="btn-close" data-bs-dismiss="dialog"
+			aria-label="Close"></button>
+	</div>
+	<div class="dialog-body">
+        <form th:action="@{/sendmail}" method="post">
+
+          <div class="mb-3">
+            <label for="recipient-name" class="col-form-label">To:</label>
+            <input type="text" class="form-control" id="recipient-name" name="to">
+          </div>
+          
+          <div class="mb-3">
+            <label for="subject" class="col-form-label">Subject:</label>
+            <input type="text" class="form-control" id="subject" name="subject">
+          </div>
+          
+          <div class="mb-3">
+            <label for="message-text" class="col-form-label">Message:</label>
+            <textarea class="form-control" id="message-text" name="message"></textarea>
+          </div>
+          <button class="btn-solid theme-primary" type="submit">Send</button>
+        </form>
+	</div>
+
+	</dialog>
+
+
 
 	<div class="d-flex align-items-start container">
 		<div class="nav nav-pills nav-pills-vertical me-4" id="v-pills-tab"
@@ -45,7 +84,8 @@
 						<tr th:each="email : ${emailsList}">
 							<td th:text="${email.from}"></td>
 							<td th:text="${email.subject}"></td>
-							<td th:text="${#dates.format(email.receivedDate, 'MM-dd-yyyy HH:mm')}"></td>
+							<td
+								th:text="${#dates.format(email.receivedDate, 'MM-dd-yyyy HH:mm')}"></td>
 							<td th:text="${email.content}"></td>
 						</tr>
 					</tbody>
