@@ -3,7 +3,9 @@
 <img src="src/main/resources/static/images/snail-mail-logo.png" width="180" alt="Snail Mail Logo">
 
 ## Snail Mail - A Cute Little Corner for Emails
-Snail Mail is a Java Spring Boot application that integrates with Gmail using IMAP to retrieve and manage emails. It automatically checks for newly received emails and provides an intuitive web interface for viewing emails and sending emails.
+Snail Mail is a Java Spring Boot application that integrates with Gmail using IMAP to retrieve and manage emails. It automatically checks for newly received emails and provides an intuitive cute web interface for viewing emails and sending emails.
+
+The system consists of two independent Spring Boot applications: **SnailMail Receiver** using IMAP to retrieve and manage emails, and **SnailMail Sender** using SMTP to compose and send outgoing emails.
 
 </div>
 
@@ -23,163 +25,188 @@ This project is part of the SnailMail email management system and works alongsid
 
 ## Features
 
-- **Gmail Integration:** Connects to Gmail using IMAP to retrieve incoming emails.
+- **Gmail Integration** – Connect to Gmail using IMAP to retrieve incoming emails.
+- **Automatic Email Retrieval** – Fetch existing emails when the application starts.
+- **New Email Detection** – Automatically check for newly received emails.
+- **Email Inbox** – Display email senders, subjects, and received dates.
+- **Email Details** – View the full content of individual emails.
+- **Email Sorting** – Organize emails chronologically, with the newest emails first.
+- **Email Composition** – Compose and send emails through the integrated sending service.
+- **Dynamic Web Interface** – Render email information dynamically using Thymeleaf.
 
-- **Automatic Email Retrieval:** Fetches existing emails when the application starts.
+## Architecture
 
-- **New Email Notifications:** Automatically checks for newly received emails every 10 seconds.
+SnailMail is organized into two independent Spring Boot applications, each responsible for a specific email-related function.
 
-- **Email Inbox:** Displays email senders, subjects, and received dates.
+| Service | Responsibility | Protocol |
+|---|---|---|
+| SnailMail Receiver | Retrieve and manage incoming emails | IMAP |
+| SnailMail Sender | Compose and send outgoing emails | SMTP |
 
-- **Email Details:** Click on an email to view its full content.
+### Project Repositories
 
-- **Send Emails:** Send emails through an integrated email-sending service.
+- [SnailMail Receiver](https://github.com/shan-jiang-dev/SnailMail) – Handles incoming emails and inbox management.
+- [SnailMail Sender](https://github.com/shan-jiang-dev/SnailMailSender) – Handles outgoing email composition and delivery.
 
-- **Dynamic Web Interface:** Uses Thymeleaf to render email information dynamically.
+Each service maintains its own GitHub repository, Spring Boot application, dependencies, and configuration.
 
-- **Email Sorting:** Displays emails in chronological order, with the newest emails first.
-
-
-## Tech Stack
-
-- Java 21
-- Spring Boot 4.2.0
-- Spring MVC
-- Spring Mail / Jakarta Mail
-- Thymeleaf
-- Lombok
-- Maven
-- Bootstrap
 
 ## Project Structure
 
+### SnailMail Receiver
+
 ```text
-GEmailReceiver
+SnailMail/
 │
-├── src/main/java/com/example/GEmailReceiver
-│   │
-│   ├── Controller
-│   │   └── GEmailReceiverController.java
-│   │
-│   ├── Entity
-│   │   └── Email.java
-│   │
-│   ├── Service
-│   │   └── GEmailReceiverService.java
-│   │
-│   └── GEmailReceiverApplication.java
+├── src/
+│   └── main/
+│       ├── java/
+│       │   └── com/example/GEmailReceiver/
+│       │       ├── Controller/
+│       │       │   └── GEmailReceiverController.java
+│       │       │
+│       │       ├── Entity/
+│       │       │   └── Email.java
+│       │       │
+│       │       ├── Service/
+│       │       │   └── GEmailReceiverService.java
+│       │       │
+│       │       └── GEmailReceiverApplication.java
+│       │
+│       └── resources/
+│           ├── templates/
+│           │   └── inbox.html
+│           └── application.properties
 │
-├── src/main/resources
-│   └── templates
-│       └── inbox.html
-│
-└── pom.xml
+├── pom.xml
+└── README.md
 ```
+
+### SnailMail Sender
+
+See the [SnailMail Sender repository](https://github.com/shan-jiang-dev/SnailMailSender) for its source code and project structure.
+
+## Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| Java 21 | Programming Language |
+| Spring Boot 4.2 | Backend Framework |
+| Spring MVC | Web Layer |
+| Spring Mail / Jakarta Mail | Email Integration |
+| Thymeleaf | Server-side Rendering |
+| Bootstrap | Frontend Styling |
+| Lombok | Reduce Boilerplate Code |
+| Maven | Dependency Management |
+| Gmail IMAP / SMTP | Email Communication |
 
 ## Application Workflow
 
 ### 1. Connect to Gmail
 
-The application uses IMAP to connect to the Gmail server.
+The Receiver application establishes a connection to Gmail using IMAP.
 
-Connection settings include:
 - Host: `imap.gmail.com`
 - Port: `993`
 - SSL: Enabled
 
-### 2. Retrieve Emails
+### 2. Retrieve Existing Emails
 
-When the application starts, `@PostConstruct` automatically calls `initialMails()` to retrieve existing emails from the Inbox.
+When the application starts, `@PostConstruct` triggers the initial email retrieval process.
+
+The application connects to the Gmail Inbox and retrieves existing messages.
 
 ### 3. Process Email Data
 
-The application uses JavaMail's `Message` object to retrieve email information.
+JavaMail's `Message` object is used to extract email information.
 
-Each email is converted into a custom `Email` object containing:
+Each message is converted into a custom `Email` object containing:
 
-- From
+- Sender
 - Subject
 - Received Date
-- Content
+- Email Content
 
-### 4. Check for New Emails
+### 4. Detect New Emails
 
-The application uses Spring's `@Scheduled` annotation to check the Inbox every second.
-
-When new emails are detected, they are retrieved and added to the email list.
+Spring's `@Scheduled` annotation periodically checks the Inbox for newly received messages and updates the email list.
 
 ### 5. Display Emails
 
-The Controller retrieves the email list from the Service and passes it to the Thymeleaf View using `Model.addAttribute()`.
+The Controller retrieves email data from the Service layer and passes it to the Thymeleaf view using `Model.addAttribute()`.
 
-Thymeleaf uses `th:each` to iterate through the email list and display each email in an HTML table.
+Thymeleaf expressions such as `th:each` and `th:text` dynamically render email information on the inbox page.
+
+### 6. Send Emails
+
+The Sender application uses Spring's `JavaMailSender` and `SimpleMailMessage` to compose and deliver outgoing emails through Gmail SMTP.
 
 ## Key Concepts
 
-This project demonstrates the following Java and Spring Boot concepts:
+This project demonstrates practical implementation of Java and Spring Boot concepts:
 
 - Dependency Injection
 - Spring `@Service` and `@Controller`
+- Spring MVC and Model
 - `@PostConstruct` lifecycle annotation
 - `@Scheduled` task scheduling
 - JavaMail `Session`, `Store`, `Folder`, and `Message`
 - Java Collections (`List` and `ArrayList`)
-- Java Enhanced For Loop
 - Exception Handling
-- Spring MVC `Model` and `model.addAttribute()`
-- Thymeleaf template expressions (`th:each` and `th:text`)
+- Thymeleaf template expressions
 - MIME and multipart email processing
+- SMTP and IMAP protocols
 
-## Getting Started
+## 🚀 Getting Started
 
 ### Prerequisites
 
 - Java 21 or later
 - Maven
-- A Gmail account with IMAP access enabled
-- A Gmail App Password
+- A Gmail account
+- Gmail App Password
+- IMAP access enabled
 
-### Configuration
+### 1. Clone the Repository
 
-Before running the application, configure your Gmail credentials.
+```bash
+git clone https://github.com/shan-jiang-dev/SnailMail.git
+cd SnailMail
+```
 
-For security, store your Gmail address and App Password in environment variables rather than hardcoding them in the source code.
+### 2. Configure Gmail Credentials
 
-Example:
+Configure your Gmail username and App Password in the application's configuration.
+
+For security, use environment variables instead of hardcoding credentials.
 
 ```text
 GMAIL_USERNAME=your-email@gmail.com
 GMAIL_APP_PASSWORD=your-app-password
 ```
 
-Update the Gmail connection code to read these environment variables.
+Make sure the application configuration reads these environment variables.
 
-### Run the Application
-
-Clone the repository:
-
-```bash
-git clone https://github.com/shan-jiang-dev/GEmailReceiver.git
-```
-
-Navigate to the project directory:
-
-```bash
-cd GEmailReceiver
-```
-
-Run the application using Maven:
+### 3. Run the Application
 
 ```bash
 ./mvnw spring-boot:run
 ```
 
-Open your browser and visit:
+### 4. Open in Browser
 
 ```text
-http://localhost:8080/
+http://localhost:8080
 ```
+
+## Related Project
+
+[SnailMail Sender](https://github.com/shan-jiang-dev/SnailMailSender) is the companion application responsible for sending outgoing emails.
+
+Together, the two applications provide the core functionality of the SnailMail email management system.
 
 ## License
 
 This project is licensed under the MIT License.
+
+
