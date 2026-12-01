@@ -19,7 +19,7 @@ MailBee is a Java Spring Boot application that integrates with Gmail using IMAP 
 
 ## Features
 
--**Gmail Integration:** Connects to Gmail using IMAP to retrieve incoming emails.
+- **Gmail Integration:** Connects to Gmail using IMAP to retrieve incoming emails.
 
 - **Automatic Email Retrieval:** Fetches existing emails when the application starts.
 
