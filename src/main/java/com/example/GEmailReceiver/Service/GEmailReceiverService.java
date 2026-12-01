@@ -1,9 +1,10 @@
 package com.example.GEmailReceiver.Service;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Properties;
-
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 
@@ -24,6 +25,12 @@ public class GEmailReceiverService {
 	private List<Email> allEmailsList = new ArrayList<>();
 	private int lastMessageCount = -1;
     private boolean initialFetch = false;
+    
+    @Value("${spring.mail.password}")
+	private String password;
+    
+    @Value("${spring.mail.username}")
+    private String username;
 	/*
 	 * @PostConstruct 是 Java 的一个生命周期注解 A method marked with @PostConstruct runs
 	 * automatically, one time, right after Spring creates the object and finishes
@@ -57,7 +64,9 @@ public class GEmailReceiverService {
 			// Create the session
 			Session session = Session.getInstance(props);
 			Store store = session.getStore("imap");
-			store.connect("imap.gmail.com", "shanjiangdev@gmail.com", "");
+			
+			
+			store.connect("imap.gmail.com", username, password);
 			
 			Folder inboxFolder = store.getFolder("INBOX"); // [Gmail]/Sent Mail
 			inboxFolder.open(Folder.READ_ONLY);
@@ -109,7 +118,7 @@ public class GEmailReceiverService {
 			// Create the session
 			Session session = Session.getInstance(props);
 			Store store = session.getStore("imap");
-			store.connect("imap.gmail.com", "shanjiangdev@gmail.com", "");
+			store.connect("imap.gmail.com", username, password);
 			
 			/** 2. Read email from the Inbox.**/
 			Folder inboxFolder = store.getFolder("INBOX"); // Sent
@@ -179,7 +188,15 @@ public class GEmailReceiverService {
 	}
 	
 	public List<Email> getEmails() {
+		
+		allEmailsList.sort(
+			    Comparator.comparing(
+			        Email::getReceivedDate,
+			        Comparator.nullsLast(Comparator.reverseOrder())
+			    )
+			);
 		return allEmailsList;
+		
 	}
 
 }
