@@ -19,6 +19,7 @@
         }
 
         /* Top navbar */
+        
         .topbar {
             height: 72px;
             background: var(--bee-white);
@@ -33,10 +34,14 @@
             font-weight: 750;
             color: var(--bee-navy);
             letter-spacing: -1px;
-        }
+            	display: flex;
+	    		align-items: center;
+	    		gap: 10px;
+		}
+        
 
 		.brand-logo {
-		    height: 42px;
+		    height: 55px;
 		    width: auto;
 		    object-fit: contain;
 		}
@@ -47,17 +52,7 @@
             margin-right: 8px;
         }
         
-        .brand {
-	    display: flex;
-	    align-items: center;
-	    gap: 10px;
-	}
 
-	.brand-logo {
-	    height: 42px;
-	    width: auto;
-	    object-fit: contain;
-	}
 	
 	.brand-name {
 	    font-size: 25px;
@@ -116,6 +111,24 @@
             width: 225px;
             flex-shrink: 0;
         }
+        
+        .sidebar-footer {
+	    text-align: center;
+	    padding: 20px 10px;
+	    margin-top: auto;
+	    border-top: 1px solid #f1e8df;
+	    color: #999;
+	    font-size: 12px;
+	}
+	
+	.sidebar-footer .heart {
+	    color: #e98b91;
+	}
+	
+	.sidebar-footer small {
+	    display: block;
+	    line-height: 1.8;
+	}
 
         .compose-btn {
             background: var(--bee-yellow);
