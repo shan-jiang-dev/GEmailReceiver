@@ -3,9 +3,13 @@
 <img src="src/main/resources/static/images/snail-mail-logo.png" width="180" alt="Snail Mail Logo">
 
 ## Snail Mail - A Cute Little Corner for Emails
-SnailMail is a Java Spring Boot-based email management system that integrates with Gmail to retrieve, organize, and send emails through a cute and intuitive web interface.
 
-The system consists of two independent Spring Boot applications: **SnailMail Receiver** using IMAP to retrieve and manage emails, and **SnailMail Sender** using SMTP to compose and send outgoing emails.
+SnailMail is a **microservices-based email management system** built with Java and Spring Boot. It integrates with Gmail to retrieve, organize, and send emails through a simple and intuitive web interface.
+
+The system consists of two independent Spring Boot microservices:
+
+- **SnailMail Receiver** – Retrieves and manages incoming emails using IMAP.
+- **SnailMail Sender** – Composes and sends outgoing emails using SMTP.
 
 </div>
 
