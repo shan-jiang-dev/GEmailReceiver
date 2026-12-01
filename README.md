@@ -2,7 +2,8 @@
 
 <img src="src/main/resources/static/images/mailbee-logo.png" width="180" alt="MailBee Logo">
 
-A Java Spring Boot application that integrates with Gmail using IMAP to retrieve and process emails.
+## A Cute Little Email Management Application
+MailBee is a Java Spring Boot application that integrates with Gmail using IMAP to retrieve and manage emails. It automatically checks for newly received messages and provides an intuitive web interface for viewing emails and sending messages.
 
 </div>
 
@@ -16,13 +17,22 @@ Compose a New Email
 
 ## Features
 
-- **Gmail Integration:** Connect to Gmail using the IMAP protocol.
-- **Initial Email Fetch:** Automatically retrieve existing emails when the Spring Boot application starts.
-- **Automatic Email Checking:** Check for newly received emails every 10 seconds.
-- **Email Processing:** Extract the sender, subject, received date, and email content.
-- **Email Object Mapping:** Convert JavaMail `Message` objects into custom `Email` objects.
-- **Email Content Extraction:** Support plain text and multipart email content.
-- **Web Interface:** Display retrieved emails in an HTML table using Thymeleaf.
+-**Gmail Integration:** Connects to Gmail using IMAP to retrieve incoming emails.
+
+- **Automatic Email Retrieval:** Fetches existing emails when the application starts.
+
+- **New Email Notifications:** Automatically checks for newly received emails every 10 seconds.
+
+- **Email Inbox:** Displays email senders, subjects, and received dates.
+
+- **Email Details:** Click on an email to view its full content.
+
+- **Send Emails:** Send emails through an integrated email-sending service.
+
+- **Dynamic Web Interface:** Uses Thymeleaf to render email information dynamically.
+
+- **Email Sorting:** Displays emails in chronological order, with the newest emails first.
+
 
 ## Tech Stack
 
