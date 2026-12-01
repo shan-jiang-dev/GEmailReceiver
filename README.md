@@ -3,16 +3,16 @@
 <img src="src/main/resources/static/images/mailbee-logo.png" width="180" alt="MailBee Logo">
 
 ## A Cute Little Email Management Application
-MailBee is a Java Spring Boot application that integrates with Gmail using IMAP to retrieve and manage emails. It automatically checks for newly received messages and provides an intuitive web interface for viewing emails and sending messages.
+MailBee is a Java Spring Boot application that integrates with Gmail using IMAP to retrieve and manage emails. It automatically checks for newly received emails and provides an intuitive web interface for viewing emails and sending emails.
 
 </div>
 
 ## App Screenshots
 
-Homepage
+**Inbox**
 <img src="src/main/resources/static/images/homepage.png"  alt="Homepage layout">
 
-Compose a New Email
+**Compose a New Email**
 <img src="src/main/resources/static/images/compose-new-email.png" alt="send mail modal">
 
 ## Features
