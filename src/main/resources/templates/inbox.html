@@ -2,354 +2,343 @@
 <html xmlns:th="http://www.thymeleaf.org">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Snail Mail | Your little corner for emails</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snail Mail | Your little corner for emails</title>
 
-    <!-- Bootstrap 5.3 -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-          rel="stylesheet">
+<!-- Bootstrap 5.3 -->
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+	rel="stylesheet">
 
-    <!-- Bootstrap Icons -->
-    <link rel="stylesheet"
-          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
-    <!-- Custom Snail Mail CSS -->
-    <link rel="stylesheet" th:href="@{/css/styles.css}">
+<!-- Bootstrap Icons -->
+<link rel="stylesheet"
+	href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<!-- Custom Snail Mail CSS -->
+<link rel="stylesheet" th:href="@{/css/styles.css}">
+
+
 </head>
 
 <body>
 
-    <!-- Top Navigation -->
-    <nav class="topbar">
-        <div class="brand">
-            <img th:src="@{/images/snail-mail-logo.png}"
-                 alt="Snail Mail Logo"
-                 class="brand-logo">
-            <span class="brand-name">Snail Mail</span>
-        </div>
-
-        <div class="ms-auto d-flex align-items-center gap-4">
-            <input class="search-box d-none d-md-block"
-                   type="search"
-                   placeholder="Search your emails..."
-                   aria-label="Search emails">
-
-            <i class="bi bi-bell fs-5 text-secondary" aria-hidden="true"></i>
-            <div class="avatar">S</div>
-        </div>
-    </nav>
-
-    <div class="app-layout">
-
-        <!-- Sidebar -->
-        <aside class="sidebar">
-
-            <button type="button"
-                    class="compose-btn"
-                    data-bs-toggle="modal"
-                    data-bs-target="#composeModal">
-                <i class="bi bi-pencil-square me-2" aria-hidden="true"></i>
-                Compose
-            </button>
-
-            <div class="sidebar-label">MAILBOX</div>
-
-            <a href="#inbox-tab"
-               class="sidebar-link active"
-               data-bs-toggle="tab"
-               data-bs-target="#inbox-tab"
-               role="tab"
-               aria-controls="inbox-tab">
-                <i class="bi bi-inbox" aria-hidden="true"></i>
-                Inbox
-            </a>
-
-            <a href="#sent-tab"
-               class="sidebar-link"
-               data-bs-toggle="tab"
-               data-bs-target="#sent-tab"
-               role="tab"
-               aria-controls="sent-tab">
-                <i class="bi bi-send" aria-hidden="true"></i>
-                Sent
-            </a>
-
-            <div class="sidebar-label">PERSONAL</div>
-
-            <a href="#" class="sidebar-link">
-                <i class="bi bi-star" aria-hidden="true"></i>
-                Starred
-            </a>
-
-            <a href="#" class="sidebar-link">
-                <i class="bi bi-file-earmark" aria-hidden="true"></i>
-                Drafts
-            </a>
-
-            <a href="#" class="sidebar-link">
-                <i class="bi bi-trash3" aria-hidden="true"></i>
-                Trash
-            </a>
-            <div class="sidebar-footer">
-		    <small>
-		        Made with <span class="heart">♥</span> by Snail Mail
-		    </small>
-		    <small>Shan Jiang</small>
+	<!-- Top Navigation -->
+	<nav class="topbar">
+		<div class="brand">
+			<img th:src="@{/images/snail-mail-logo.png}" alt="Snail Mail Logo"
+				class="brand-logo"> <span class="brand-name">Snail Mail</span>
 		</div>
-        </aside>
 
-        <!-- Main Content -->
-        <main class="main-content">
+		<div class="ms-auto d-flex align-items-center gap-4">
+			<input class="search-box d-none d-md-block" type="search"
+				placeholder="Search your emails..." aria-label="Search emails">
 
-            <div class="page-heading">
-                <h2>Good day! <span>☀️</span></h2>
-                <p>Welcome back to your Snail Mail inbox.</p>
-            </div>
+			<i class="bi bi-bell fs-5 text-secondary" aria-hidden="true"></i>
+			<div class="avatar">S</div>
+		</div>
+	</nav>
 
-            <!-- Feedback Messages -->
-            <div th:if="${success}"
-                 class="alert alert-success"
-                 role="alert">
-                <i class="bi bi-check-circle-fill me-2" aria-hidden="true"></i>
-                <span th:text="${success}">Email sent successfully.</span>
-            </div>
+	<div class="app-layout">
 
-            <div th:if="${failed}"
-                 class="alert alert-warning"
-                 role="alert">
-                <i class="bi bi-exclamation-circle-fill me-2" aria-hidden="true"></i>
-                <span th:text="${failed}">Failed to send the email.</span>
-            </div>
+		<!-- Sidebar -->
+		<aside class="sidebar">
 
-            <div th:if="${ErrorMessage}"
-                 class="alert alert-danger"
-                 role="alert">
-                <i class="bi bi-x-circle-fill me-2" aria-hidden="true"></i>
-                <span th:text="${ErrorMessage}">Something went wrong.</span>
-            </div>
+			<button type="button" class="compose-btn" data-bs-toggle="modal"
+				data-bs-target="#composeModal">
+				<i class="bi bi-pencil-square me-2" aria-hidden="true"></i> Compose
+			</button>
 
-            <!-- Mail Card -->
-            <div class="mail-card">
+			<div class="sidebar-label">MAILBOX</div>
 
-                <!-- Tabs -->
-                <ul class="nav mail-tabs" role="tablist">
-                    <li class="nav-item" role="presentation">
-                        <button class="nav-link active"
-                                id="inbox-tab-button"
-                                data-bs-toggle="tab"
-                                data-bs-target="#inbox-tab"
-                                type="button"
-                                role="tab"
-                                aria-controls="inbox-tab"
-                                aria-selected="true">
-                            <i class="bi bi-inbox me-2" aria-hidden="true"></i>
-                            Inbox
-                        </button>
-                    </li>
+			<a href="#inbox-tab" class="sidebar-link active"
+				onclick="showTab(event, 'inbox-tab')"> <i class="bi bi-inbox"></i>
+				Inbox
+			</a> <a href="#sent-tab" class="sidebar-link"
+				onclick="showTab(event, 'sent-tab')"> <i class="bi bi-send"></i>
+				Sent
+			</a>
 
-                    <li class="nav-item" role="presentation">
-                        <button class="nav-link"
-                                id="sent-tab-button"
-                                data-bs-toggle="tab"
-                                data-bs-target="#sent-tab"
-                                type="button"
-                                role="tab"
-                                aria-controls="sent-tab"
-                                aria-selected="false">
-                            <i class="bi bi-send me-2" aria-hidden="true"></i>
-                            Sent
-                        </button>
-                    </li>
-                </ul>
+			<div class="sidebar-label">PERSONAL</div>
 
-                <div class="tab-content">
+			<a href="#" class="sidebar-link"> <i class="bi bi-star"
+				aria-hidden="true"></i> Starred
+			</a> <a href="#" class="sidebar-link"> <i class="bi bi-file-earmark"
+				aria-hidden="true"></i> Drafts
+			</a> <a href="#" class="sidebar-link"> <i class="bi bi-trash3"
+				aria-hidden="true"></i> Trash
+			</a>
+			<div class="sidebar-footer">
+				<small> Made with <span class="heart">♥</span> by Snail Mail
+				</small> <small>Shan Jiang</small>
+			</div>
+		</aside>
 
-                    <!-- Inbox -->
-                    <div class="tab-pane fade show active"
-                         id="inbox-tab"
-                         role="tabpanel"
-                         aria-labelledby="inbox-tab-button">
+		<!-- Main Content -->
+		<main class="main-content">
 
-                        <div class="mail-toolbar">
-                            <h5>All Messages</h5>
+			<div class="page-heading">
+				<h2>
+					Good day! <span>☀️</span>
+				</h2>
+				<p>Welcome back to your Snail Mail inbox.</p>
+			</div>
 
-                            <!-- Safe when emailsList is null -->
-                            <span class="mail-count"
-                                  th:text="${emailsList == null ? 0 : #lists.size(emailsList)} + ' messages'">
-                                0 messages
-                            </span>
-                        </div>
+			<!-- Feedback Messages -->
+			<div th:if="${success}" class="alert alert-success" role="alert">
+				<i class="bi bi-check-circle-fill me-2" aria-hidden="true"></i> <span
+					th:text="${success}">Email sent successfully.</span>
+			</div>
 
-                        <!-- Empty Inbox -->
-                        <div class="empty-state"
-                             th:if="${emailsList == null or #lists.isEmpty(emailsList)}">
+			<div th:if="${failed}" class="alert alert-warning" role="alert">
+				<i class="bi bi-exclamation-circle-fill me-2" aria-hidden="true"></i>
+				<span th:text="${failed}">Failed to send the email.</span>
+			</div>
 
-                            <i class="bi bi-envelope-open" aria-hidden="true"></i>
-                            <h5>Your inbox is empty</h5>
-                            <p class="small">
-                                No messages yet. Your emails will appear here.
-                            </p>
-                        </div>
+			<div th:if="${ErrorMessage}" class="alert alert-danger" role="alert">
+				<i class="bi bi-x-circle-fill me-2" aria-hidden="true"></i> <span
+					th:text="${ErrorMessage}">Something went wrong.</span>
+			</div>
 
-                        <!-- Email List -->
-                        <div th:if="${emailsList != null}">
-                            <div th:each="email : ${emailsList}"
-                                 class="email-row d-flex align-items-start gap-3">
+			<!-- Mail Card -->
+			<div class="mail-card">
 
-                                <div class="sender-avatar">
-                                    <i class="bi bi-person-fill" aria-hidden="true"></i>
-                                </div>
+				<!-- Tabs -->
+				<ul class="nav mail-tabs" role="tablist">
+					<li class="nav-item" role="presentation">
+						<button class="nav-link active" id="inbox-tab-button"
+							data-bs-toggle="tab" data-bs-target="#inbox-tab" type="button"
+							role="tab" aria-controls="inbox-tab" aria-selected="true">
+							<i class="bi bi-inbox me-2" aria-hidden="true"></i> Inbox
+						</button>
+					</li>
 
-                                <div class="flex-grow-1 min-width-0">
+					<li class="nav-item" role="presentation">
+						<button class="nav-link" id="sent-tab-button" data-bs-toggle="tab"
+							data-bs-target="#sent-tab" type="button" role="tab"
+							aria-controls="sent-tab" aria-selected="false">
+							<i class="bi bi-send me-2" aria-hidden="true"></i> Sent
+						</button>
+					</li>
+				</ul>
 
-                                    <div class="d-flex justify-content-between gap-3">
-                                        <div class="sender-name"
-                                             th:text="${email.from}">
-                                            Sender
-                                        </div>
+				<div class="tab-content">
 
-                                        <div class="email-date"
-                                             th:if="${email.receivedDate != null}"
-                                             th:text="${#dates.format(email.receivedDate, 'MMM dd, yyyy HH:mm')}">
-                                            Date
-                                        </div>
-                                    </div>
+					<!-- Inbox -->
+					<div class="tab-pane fade show active" id="inbox-tab"
+						role="tabpanel" aria-labelledby="inbox-tab-button">
 
-                                    <div class="email-subject"
-                                         th:text="${email.subject != null ? email.subject : '(No subject)'}">
-                                        Email Subject
-                                    </div>
+						<div class="mail-toolbar">
+							<h5>All Messages</h5>
 
-                                    <div class="email-preview"
-                                         th:text="${email.content != null ? email.content : ''}">
-                                        Email content preview
-                                    </div>
+							<!-- Safe when emailsList is null -->
+							<span class="mail-count"
+								th:text="${emailsList == null ? 0 : #lists.size(emailsList)} + ' messages'">
+								0 messages </span>
+						</div>
 
-                                </div>
-                            </div>
-                        </div>
+						<!-- Empty Inbox -->
+						<div class="empty-state"
+							th:if="${emailsList == null or #lists.isEmpty(emailsList)}">
 
-                    </div>
+							<i class="bi bi-envelope-open" aria-hidden="true"></i>
+							<h5>Your inbox is empty</h5>
+							<p class="small">No messages yet. Your emails will appear
+								here.</p>
+						</div>
 
-                    <!-- Sent -->
-                    <div class="tab-pane fade"
-                         id="sent-tab"
-                         role="tabpanel"
-                         aria-labelledby="sent-tab-button">
+						<!-- Email List -->
+						<div th:if="${emailsList != null}">
+							<div th:each="email : ${emailsList}"
+								class="email-row d-flex align-items-start gap-3">
 
-                        <div class="empty-state">
-                            <i class="bi bi-send" aria-hidden="true"></i>
-                            <h5>Sent messages</h5>
-                            <p class="small">
-                                Your sent emails will appear here.
-                            </p>
-                        </div>
+								<div class="sender-avatar">
+									<i class="bi bi-person-fill" aria-hidden="true"></i>
+								</div>
 
-                    </div>
-                </div>
-            </div>
+								<div class="flex-grow-1 min-width-0">
 
-            <div class="text-center mt-4 small text-secondary">
-                Made with <span style="color: #D9A92E;">♥</span> by Snail Mail - Shan Jiang
-            </div>
+									<div class="d-flex justify-content-between gap-3">
+										<div class="sender-name" th:text="${email.from}">Sender
+										</div>
 
-        </main>
-    </div>
+										<div class="email-date" th:if="${email.receivedDate != null}"
+											th:text="${#dates.format(email.receivedDate, 'MMM dd, yyyy HH:mm')}">
+											Date</div>
+									</div>
 
-    <!-- Compose Modal -->
-    <div class="modal fade"
-         id="composeModal"
-         tabindex="-1"
-         aria-labelledby="composeModalLabel"
-         aria-hidden="true">
+									<div class="email-subject"
+										th:text="${email.subject != null ? email.subject : '(No subject)'}">
+										Email Subject</div>
 
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
+									<div class="email-preview"
+										th:text="${email.content != null ? email.content : ''}">
+										Email content preview</div>
 
-                <div class="modal-header">
-                    <div>
-                        <h5 class="modal-title" id="composeModalLabel">
-                            <i class="bi bi-envelope-heart me-2"
-                               style="color: #D9A92E;"
-                               aria-hidden="true"></i>
-                            New Email
-                        </h5>
+								</div>
+							</div>
+						</div>
 
-                        <small class="text-secondary">
-                            Send a little something with Snail Mail.
-                        </small>
-                    </div>
+					</div>
 
-                    <button type="button"
-                            class="btn-close"
-                            data-bs-dismiss="modal"
-                            aria-label="Close">
-                    </button>
-                </div>
+					<!-- Sent -->
 
-                <div class="modal-body">
-                    <form th:action="@{/sendmail}" method="post">
+					<!-- Sent -->
+					<div class="tab-pane fade" id="sent-tab" role="tabpanel"
+						aria-labelledby="sent-tab-button">
 
-                        <div class="mb-3">
-                            <label for="recipient-name" class="form-label">
-                                To
-                            </label>
+						<div class="mail-toolbar">
+							<h5>Sent Messages</h5>
 
-                            <input type="email"
-                                   class="form-control"
-                                   id="recipient-name"
-                                   name="to"
-                                   placeholder="recipient@example.com"
-                                   required>
-                        </div>
+							<span class="mail-count"
+								th:text="${sentEmailsList == null ? 0 : #lists.size(sentEmailsList)} + ' messages'">
+								0 messages </span>
+						</div>
 
-                        <div class="mb-3">
-                            <label for="subject" class="form-label">
-                                Subject
-                            </label>
+						<!-- Empty Sent -->
+						<div class="empty-state"
+							th:if="${sentEmailsList == null or #lists.isEmpty(sentEmailsList)}">
 
-                            <input type="text"
-                                   class="form-control"
-                                   id="subject"
-                                   name="subject"
-                                   placeholder="What's this email about?"
-                                   required>
-                        </div>
+							<i class="bi bi-send" aria-hidden="true"></i>
 
-                        <div class="mb-4">
-                            <label for="message-text" class="form-label">
-                                Message
-                            </label>
+							<h5>No sent emails yet</h5>
 
-                            <textarea class="form-control"
-                                      id="message-text"
-                                      name="message"
-                                      rows="6"
-                                      placeholder="Write your message here..."
-                                      required></textarea>
-                        </div>
+							<p class="small">Emails you send will appear here.</p>
+						</div>
 
-                        <div class="d-flex justify-content-end gap-2">
-                            <button type="button"
-                                    class="btn btn-light"
-                                    data-bs-dismiss="modal">
-                                Cancel
-                            </button>
+						<!-- Sent Email List -->
+						<div
+							th:if="${sentEmailsList != null and !#lists.isEmpty(sentEmailsList)}">
 
-                            <button type="submit" class="send-btn">
-                                <i class="bi bi-send-fill me-2" aria-hidden="true"></i>
-                                Send Email
-                            </button>
-                        </div>
+							<div th:each="email : ${sentEmailsList}"
+								class="email-row d-flex align-items-start gap-3">
 
-                    </form>
-                </div>
-            </div>
-        </div>
-    </div>
+								<div class="sender-avatar">
+									<i class="bi bi-send-fill" aria-hidden="true"></i>
+								</div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+								<div class="flex-grow-1 min-width-0">
+
+									<div class="d-flex justify-content-between gap-3">
+
+										<div class="sender-name"
+											th:text="${email.to != null ? 'To: ' + email.to : 'Recipient unknown'}">
+											To: recipient@example.com</div>
+
+										<div class="email-date" th:if="${email.sentDate != null}"
+											th:text="${#dates.format(email.sentDate, 'MMM dd, yyyy HH:mm')}">
+											Date</div>
+
+									</div>
+
+									<div class="email-subject"
+										th:text="${email.subject != null ? email.subject : '(No subject)'}">
+										Email Subject</div>
+
+									<div class="email-preview"
+										th:text="${email.content != null ? email.content : ''}">
+										Email content preview</div>
+
+								</div>
+
+							</div>
+
+						</div>
+
+					</div>
+
+				</div>
+			</div>
+
+			<div class="text-center mt-4 small text-secondary">
+				Made with <span style="color: #D9A92E;">♥</span> by Snail Mail -
+				Shan Jiang
+			</div>
+
+		</main>
+	</div>
+
+	<!-- Compose Modal -->
+	<div class="modal fade" id="composeModal" tabindex="-1"
+		aria-labelledby="composeModalLabel" aria-hidden="true">
+
+		<div class="modal-dialog modal-dialog-centered">
+			<div class="modal-content">
+
+				<div class="modal-header">
+					<div>
+						<h5 class="modal-title" id="composeModalLabel">
+							<i class="bi bi-envelope-heart me-2" style="color: #D9A92E;"
+								aria-hidden="true"></i> New Email
+						</h5>
+
+						<small class="text-secondary"> Send a little something
+							with Snail Mail. </small>
+					</div>
+
+					<button type="button" class="btn-close" data-bs-dismiss="modal"
+						aria-label="Close"></button>
+				</div>
+
+				<div class="modal-body">
+					<form th:action="@{/sendmail}" method="post">
+
+						<div class="mb-3">
+							<label for="recipient-name" class="form-label"> To </label> <input
+								type="email" class="form-control" id="recipient-name" name="to"
+								placeholder="recipient@example.com" required>
+						</div>
+
+						<div class="mb-3">
+							<label for="subject" class="form-label"> Subject </label> <input
+								type="text" class="form-control" id="subject" name="subject"
+								placeholder="What's this email about?" required>
+						</div>
+
+						<div class="mb-4">
+							<label for="message-text" class="form-label"> Message </label>
+
+							<textarea class="form-control" id="message-text" name="message"
+								rows="6" placeholder="Write your message here..." required></textarea>
+						</div>
+
+						<div class="d-flex justify-content-end gap-2">
+							<button type="button" class="btn btn-light"
+								data-bs-dismiss="modal">Cancel</button>
+
+							<button type="submit" class="send-btn">
+								<i class="bi bi-send-fill me-2" aria-hidden="true"></i> Send
+								Email
+							</button>
+						</div>
+
+					</form>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<script
+		src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+		
+		<script>
+    function showTab(event, tabId) {
+        event.preventDefault();
+
+        const tabButton = document.querySelector(
+            `[data-bs-target="#${tabId}"]`
+        );
+
+        bootstrap.Tab.getOrCreateInstance(tabButton).show();
+
+        document.querySelectorAll('.sidebar-link').forEach(link => {
+            link.classList.remove('active');
+        });
+
+        event.currentTarget.classList.add('active');
+    }
+</script>
 
 </body>
 </html>

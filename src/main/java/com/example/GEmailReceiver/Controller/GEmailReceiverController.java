@@ -37,7 +37,10 @@ public class GEmailReceiverController {
 	@GetMapping("/")
 	public String inbox(Model model) {
 		List<Email> emailsList = gEmailReceiverService.getEmails();
+	    List<Email> sentEmailsList = gEmailReceiverService.getSentEmails();
+	    
 		model.addAttribute("emailsList", emailsList);
+		model.addAttribute("sentEmailsList", sentEmailsList);
 		return "inbox";
 	}
 	
@@ -64,6 +67,9 @@ public class GEmailReceiverController {
 		} catch (Exception e) {
 			model.addAttribute("ErrorMessage", "Process Failed with the message " + e.getMessage());
 		}
+		
+		model.addAttribute("emailsList", gEmailReceiverService.getEmails());
+		model.addAttribute("sentEmailsList", gEmailReceiverService.getSentEmails());
 		
 		return "inbox";
 	}

@@ -20,6 +20,10 @@ The system consists of two independent Spring Boot applications: **SnailMail Rec
 
 <img src="src/main/resources/static/images/compose-new-email.png" alt="send mail modal">
 
+**Sent**
+
+<img src="src/main/resources/static/images/sent-tab.png" alt="sent tab">
+
 ## Related Project
 
 This project is part of the SnailMail email management system and works alongside [SnailMailSender](https://github.com/shan-jiang-dev/SnailMailSender), which handles email composition and sending.
