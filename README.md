@@ -10,9 +10,11 @@ MailBee is a Java Spring Boot application that integrates with Gmail using IMAP 
 ## App Screenshots
 
 **Inbox**
-<img src="src/main/resources/static/images/homepage.png"  alt="Homepage layout">
+
+<img src="src/main/resources/static/images/inbox.png"  alt="Homepage layout">
 
 **Compose a New Email**
+
 <img src="src/main/resources/static/images/compose-new-email.png" alt="send mail modal">
 
 ## Features
