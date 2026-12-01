@@ -17,6 +17,10 @@ Snail Mail is a Java Spring Boot application that integrates with Gmail using IM
 
 <img src="src/main/resources/static/images/compose-new-email.png" alt="send mail modal">
 
+## Related Project
+
+This project is part of the SnailMail email management system and works alongside [SnailMailSender](https://github.com/shan-jiang-dev/SnailMailSender), which handles email composition and sending.
+
 ## Features
 
 - **Gmail Integration:** Connects to Gmail using IMAP to retrieve incoming emails.
