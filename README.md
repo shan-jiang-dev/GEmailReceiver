@@ -158,7 +158,7 @@ This project demonstrates practical implementation of Java and Spring Boot conce
 - MIME and multipart email processing
 - SMTP and IMAP protocols
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
@@ -199,12 +199,6 @@ Make sure the application configuration reads these environment variables.
 ```text
 http://localhost:8080
 ```
-
-## Related Project
-
-[SnailMail Sender](https://github.com/shan-jiang-dev/SnailMailSender) is the companion application responsible for sending outgoing emails.
-
-Together, the two applications provide the core functionality of the SnailMail email management system.
 
 ## License
 
