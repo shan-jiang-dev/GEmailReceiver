@@ -1,9 +1,9 @@
 <div align="center">
 
-<img src="src/main/resources/static/images/snail-mail-logo.png" width="180" alt="MailBee Logo">
+<img src="src/main/resources/static/images/snail-mail-logo.png" width="180" alt="Snail Mail Logo">
 
-## A Cute Little Email Management Application
-MailBee is a Java Spring Boot application that integrates with Gmail using IMAP to retrieve and manage emails. It automatically checks for newly received emails and provides an intuitive web interface for viewing emails and sending emails.
+## Snail Mail - A Cute Little Email Management Application
+Snail Mail is a Java Spring Boot application that integrates with Gmail using IMAP to retrieve and manage emails. It automatically checks for newly received emails and provides an intuitive web interface for viewing emails and sending emails.
 
 </div>
 
