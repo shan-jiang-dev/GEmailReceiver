@@ -6,6 +6,10 @@ A Java Spring Boot application that integrates with Gmail using IMAP to retrieve
 
 </div>
 
+App Screenshots
+
+<img src="src/main/resources/static/images/homepage.png"  alt="Homepage layout">
+<img src="src/main/resources/static/images/send-email.png" alt="send mail modal">
 
 ## Features
 
