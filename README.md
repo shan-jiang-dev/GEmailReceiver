@@ -6,13 +6,13 @@ A Java Spring Boot application that integrates with Gmail using IMAP to retrieve
 
 </div>
 
-##App Screenshots
+## App Screenshots
 
 Homepage
 <img src="src/main/resources/static/images/homepage.png"  alt="Homepage layout">
 
 Compose a New Email
-<img src="src/main/resources/static/images/send-email.png" alt="send mail modal">
+<img src="src/main/resources/static/images/send-mail-page.png" alt="send mail modal">
 
 ## Features
 
